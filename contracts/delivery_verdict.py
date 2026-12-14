@@ -1,10 +1,9 @@
-# v0.3.0
-# { "Depends": "py-genlayer:9b8kjyda2ycxyq4ea6g4yfpnydxhd52gqba5rb8dw7krkh5mn9p0" }
-import genlayer as gl
+# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
+from genlayer import *
 import json
 
 
-class DeliveryVerdict(gl.contract.Contract):
+class DeliveryVerdict(gl.Contract):
     """Adjudicates a plain-language delivery dispute.
 
     A buyer and a seller each state their side in text. Validators run an
@@ -15,12 +14,12 @@ class DeliveryVerdict(gl.contract.Contract):
 
     last_verdict: str
     last_reason: str
-    cases_decided: gl.u256
+    cases_decided: u256
 
     def __init__(self):
         self.last_verdict = "none"
         self.last_reason = ""
-        self.cases_decided = gl.u256(0)
+        self.cases_decided = u256(0)
 
     @gl.public.write
     def judge(self, buyer_claim: str, seller_claim: str) -> None:
@@ -51,12 +50,12 @@ The reason must be one short sentence."""
         assert verdict in ("refund", "release", "split")
         self.last_verdict = verdict
         self.last_reason = str(parsed["reason"])[:280]
-        self.cases_decided += gl.u256(1)
+        self.cases_decided += u256(1)
 
     @gl.public.view
     def get_last_ruling(self) -> str:
         return self.last_verdict + " | " + self.last_reason
 
     @gl.public.view
-    def get_cases_decided(self) -> gl.u256:
+    def get_cases_decided(self) -> u256:
         return self.cases_decided

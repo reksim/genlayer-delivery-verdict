@@ -27,3 +27,11 @@ Deployed from the Portal agent wallet
 
 Deployment details are recorded in the GenLayer Portal builder
 contribution submission.
+
+## Deployment (14 Dec 2026)
+
+- Network: GenLayer Studio (chain 61999)
+- Contract: `0x5A74ea5E0b20B1F8F5CF4db69C908433e93b3bE3`
+- Deploy tx: `0xff1c3dd67cca5a2223701cd83112976715b6470ed8d409e5a580bacc5d3c3104`
+- First `judge()` tx: `0xd7e4c0fd735ea78618d7e15732d909f54c61999619d72b149a8097a6a1c70ecc`
+  — verdict `release`, cases decided 1 (read back via `get_last_ruling()`).
